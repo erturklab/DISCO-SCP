@@ -26,7 +26,7 @@ Each figure script runs on its own once the master dataset exists (step 2 below)
 ## Requirements
 
 * Windows 11 (x64), R 4.4.2
-* R packages: run `source("install_packages.R")` once (typical install time: about [X] minutes). Package versions: see the manuscript Methods ("Software versions"); the versions of every run are also saved in `Figure*_software_versions.txt`.
+* R packages: run `source("install_packages.R")` once. Package versions: see the manuscript Methods ("Software versions"); the versions of every run are also saved in `Figure*_software_versions.txt`.
 * Python (only for `lmd_export/`): 3.11.13 with py-lmd 1.0.0, geopandas 1.1.1, shapely 2.1.1, NumPy 2.2.6, pandas 2.3.2, Matplotlib 3.10.6; see `lmd_export/README.md`.
 * Font: figures are set in Arial. On Linux, install Arial or a metric-compatible font (e.g. Liberation Sans).
 * Internet access for `02_method_performance.R` (UniProt, see Reproducibility notes).
