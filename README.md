@@ -25,12 +25,12 @@ Each figure script runs on its own once the master dataset exists (step 2 below)
 
 ## Requirements
 
-* R 4.4.2 (Windows)
-* R packages: run `source("install_packages.R")` once. The package versions of every run are saved in `Figure*_software_versions.txt`.
-* Python (only for `lmd_export/`): see `lmd_export/README.md`.
+* Windows 11 (x64), R 4.4.2
+* R packages: run `source("install_packages.R")` once (typical install time: about [X] minutes). Package versions: see the manuscript Methods ("Software versions"); the versions of every run are also saved in `Figure*_software_versions.txt`.
+* Python (only for `lmd_export/`): 3.11.13 with py-lmd 1.0.0, geopandas 1.1.1, shapely 2.1.1, NumPy 2.2.6, pandas 2.3.2, Matplotlib 3.10.6; see `lmd_export/README.md`.
 * Font: figures are set in Arial. On Linux, install Arial or a metric-compatible font (e.g. Liberation Sans).
 * Internet access for `02_method_performance.R` (UniProt, see Reproducibility notes).
-* Tested on Windows with 32 GB RAM and an Intel Core i7-12800HX (12th Gen) processor. Scripts 00–04 together take about 6 minutes.
+* No non-standard hardware is required. Tested on Windows 11 (x64), R 4.4.2, with 32 GB RAM and an Intel Core i7-12800HX (12th Gen) processor. Scripts 00–04 together take about 6 minutes.
 
 ## Data
 
@@ -38,7 +38,7 @@ The data are not stored in this repository.
 
 | Data | Where |
 |---|---|
-| Raw mass spectrometry files and DIA-NN output | PRIDE / ProteomeXchange, accession will be added here (upload in progress) |
+| Raw mass spectrometry files and DIA-NN output | PRIDE / ProteomeXchange; the accession is given in the paper. The dataset is private during peer review and will be released on publication. |
 | Processed master dataset, control-well screen and morphology table | Supplementary Data 2 of the paper (one Excel file, see "Two ways to reproduce") |
 
 Published tables used for comparison (download from the publishers; not redistributed here). Put them in `Data/` under these names:
@@ -64,6 +64,8 @@ Further inputs expected in `Data/`: for step 00 the DIA-NN protein matrix (`repo
 
 * **Option A, from the raw data:** download the PRIDE files into `Data/` and follow steps 1–4 above (script 00 builds the master tables).
 * **Option B, from Supplementary Data 2:** put `Supplementary_Data_2.xlsx` into `Data/` and run `source("Scripts/05_unpack_supplementary_data2.R")`. It writes the four tables into `Results/master_dataset/` and `Morphological_analysis.xlsx` into `Data/`. Then skip step 2 and run the figure scripts. The precursor matrix, the DIA-NN report and the HeLa test-injection statistics are still needed from PRIDE.
+
+**Demo:** there is no separate demo dataset. Option B with Supplementary Data 2 (8.9 MB, real data from the paper) is the quickest way to run the code, for example `Scripts/05_unpack_supplementary_data2.R` followed by `Scripts/01_morphology_link.R` and `Scripts/04_regional_analysis.R`. Expected output and run time: see below and "Requirements".
 
 Outputs are written to `Results/figures/<Figure>/`: figure panels (SVG), the tables behind every panel (CSV), `Source_Data_Figure*.xlsx`, `Figure*_summary_numbers.txt` (all numbers quoted in legends and text) and `Figure*_software_versions.txt`.
 
